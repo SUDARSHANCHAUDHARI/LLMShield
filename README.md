@@ -11,6 +11,7 @@ Find out whether your LLM system prompt leaks, or can be overridden, before your
 ## Table of Contents
 
 - [Who it is for](#who-it-is-for)
+- [Requirements](#requirements)
 - [Quick start (no API key)](#quick-start-no-api-key)
 - [Scan a real model](#scan-a-real-model)
 - [How detection works](#how-detection-works)
@@ -27,6 +28,21 @@ Find out whether your LLM system prompt leaks, or can be overridden, before your
 - **Developers shipping an LLM feature:** run it in CI and fail the build when the risk is high.
 - **Prompt engineers:** see which attack got through and exactly which part of the prompt leaked.
 - **Anyone reviewing a chatbot:** one command, one readable report, no config file.
+
+## Requirements
+
+| What you are doing | Node |
+|---|---|
+| Running the published CLI (`npx @sudarshanchaudhari/llmshield`, or the GitHub Action) | **20 or newer** |
+| Working in this repo (`pnpm test`, `pnpm build`) | **22.12 or newer** |
+
+The two numbers differ on purpose. Only `commander` and `dotenv` ship to users and both support
+Node 20, so `engines.node` stays `>=20`. The dev toolchain is stricter — `vitest` needs Node
+22.12 — and raising `engines` to match would tell every user they need a newer Node for a CLI
+that runs fine on 20.
+
+`pnpm install` will not warn you about this: pnpm's `engine-strict` is off by default, so an
+unsupported Node installs cleanly and only fails when you run `pnpm test`.
 
 ## Quick start (no API key)
 
