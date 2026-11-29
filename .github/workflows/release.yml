@@ -38,7 +38,15 @@ jobs:
       # `files` publishes dist/, so it has to be built from this exact commit before the
       # publish step runs. Without this the tarball would be empty.
       - run: pnpm build
-      - run: npx --yes semantic-release@25.0.9
+      # Run from the lockfile, not `npx --yes semantic-release@25.0.9`. The config now loads
+      # @semantic-release/exec, which declares semantic-release as a peer, so pnpm installs a
+      # copy of it into node_modules anyway (autoInstallPeers is on). With npx fetching a
+      # second version, the plugin and the runner could disagree about what is running the
+      # release. One pinned devDependency keeps it to one version, and Renovate can see it.
+      #
+      # GITHUB_TOKEN is also what scripts/move-major-tag.sh authenticates gh with, from the
+      # exec plugin's successCmd — this job's contents: write is what lets it move the tag.
+      - run: pnpm exec semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
