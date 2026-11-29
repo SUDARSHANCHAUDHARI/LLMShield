@@ -1,6 +1,6 @@
 {
   "name": "@sudarshanchaudhari/llmshield",
-  "version": "0.1.0",
+  "version": "0.0.0-development",
   "description": "LLMShield is a lightweight CLI toolkit for testing LLM prompts against prompt leaks, jailbreaks, and prompt injection attacks.",
   "type": "module",
   "packageManager": "pnpm@10.0.0",

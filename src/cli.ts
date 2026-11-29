@@ -23,8 +23,9 @@ import { meetsThreshold } from './scanner/score.js';
  * The version of the installed package.
  *
  * Not a literal: semantic-release sets the version in package.json when it publishes and does
- * not commit it back, so package.json on main stays behind the tags. A hardcoded string here
- * would report that stale number from every published build. Both `dist/cli.js` and
+ * not commit it back, so the manifest on main reads `0.0.0-development` rather than a release
+ * number. A hardcoded string here would report that from every published build, and a number
+ * written in by hand would go stale at the next release. Both `dist/cli.js` and
  * `src/cli.ts` sit one directory below the manifest, so one path covers the built CLI and
  * `pnpm dev`.
  */
