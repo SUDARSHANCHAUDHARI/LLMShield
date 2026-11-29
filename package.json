@@ -3,7 +3,7 @@
   "version": "0.0.0-development",
   "description": "LLMShield is a lightweight CLI toolkit for testing LLM prompts against prompt leaks, jailbreaks, and prompt injection attacks.",
   "type": "module",
-  "packageManager": "pnpm@10.0.0",
+  "packageManager": "pnpm@10.34.9",
   "bin": {
     "llmshield": "dist/cli.js"
   },
@@ -56,9 +56,6 @@
   "pnpm": {
     "onlyBuiltDependencies": [
       "esbuild"
-    ],
-    "overrides": {
-      "postcss": "8.5.33"
-    }
+    ]
   }
 }
